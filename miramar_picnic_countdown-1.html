@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miramar Alumni Picnic Countdown</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0b1b2b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: white;
+      padding: 10px;
+    }
+
+    .scoreboard {
+      background: #111;
+      border: 8px solid #333;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .logo {
+      width: 120px;
+      max-width: 40%;
+      height: auto;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 10px 0 15px;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      letter-spacing: 1px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .time-box {
+      background: #000;
+      padding: 12px 8px;
+      border-radius: 10px;
+      border: 2px solid #00ffcc;
+    }
+
+    .time-box div:first-child {
+      font-size: clamp(1.5rem, 6vw, 2.2rem);
+      font-weight: bold;
+    }
+
+    .label {
+      font-size: 0.7rem;
+      color: #ccc;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    .event-date {
+      margin-top: 15px;
+      font-size: clamp(0.9rem, 3vw, 1.1rem);
+      color: #aaa;
+    }
+
+    @media (max-width: 500px) {
+      .countdown {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .logo {
+        width: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scoreboard">
+    <h1>MIRAMAR ALUMNI PICNIC</h1>
+
+    <div class="countdown">
+      <div class="time-box">
+        <div id="days">0</div>
+        <div class="label">DAYS</div>
+      </div>
+      <div class="time-box">
+        <div id="hours">0</div>
+        <div class="label">HOURS</div>
+      </div>
+      <div class="time-box">
+        <div id="minutes">0</div>
+        <div class="label">MINUTES</div>
+      </div>
+      <div class="time-box">
+        <div id="seconds">0</div>
+        <div class="label">SECONDS</div>
+      </div>
+    </div>
+
+    <div class="event-date">July 25, 2026 • 1:00 PM</div>
+  </div>
+
+  <script>
+    const eventDate = new Date("July 25, 2026 13:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = eventDate - now;
+
+      if (diff <= 0) {
+        document.querySelector(".scoreboard").innerHTML =
+          "🎉 Miramar Alumni Picnic Starts Now!";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
